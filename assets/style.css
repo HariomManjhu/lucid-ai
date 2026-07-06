@@ -1,0 +1,929 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   assets/style.css — Lucid AI  v3.0
+   Dark/Light dual-mode design with horizontal top navigation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Dark mode (default) - Calm Night
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+    /* Backgrounds */
+    --bg-primary:    #121212;
+    --bg-surface:    #1c1c1c;
+    --bg-card:       #212121;
+    --bg-input:      #2a2a2a;
+    --bg-glass:      rgba(28, 28, 28, 0.85);
+
+    /* Accents (Warm neutral) */
+    --accent-purple: #d4a373; /* Using warm sand for primary */
+    --accent-blue:   #e9edc9; /* Soft cream */
+    --accent-teal:   #a3b18a; /* Soft sage */
+    --accent-pink:   #dda15e; /* Warm ochre */
+    --accent-amber:  #bc6c25;
+
+    /* Text */
+    --text-primary:  #f5f5f0;
+    --text-secondary:#a3a3a3;
+    --text-muted:    #737373;
+
+    /* Semantic UI States */
+    --input-placeholder: #8c8c8c;
+    --input-disabled-bg: #2a2a2a;
+    --input-disabled-text: #737373;
+    
+    --chart-grid: rgba(255, 255, 255, 0.06);
+
+    /* Borders / glows */
+    --border:        rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --glow:          rgba(212, 163, 115, 0.08);
+    --glow-teal:     rgba(163, 177, 138, 0.1);
+
+    /* Radius */
+    --radius:    8px;
+    --radius-lg: 12px;
+    --radius-sm: 6px;
+
+    /* Fonts */
+    --font-main:    'Inter', sans-serif;
+    --font-display: 'Inter', sans-serif; /* Unified minimal typography */
+
+    /* Transition */
+    --transition: all 0.2s ease-in-out;
+
+    /* ── Nav tokens ── */
+    --nav-height:   56px;
+    --nav-bg:       rgba(18, 18, 18, 0.92);
+    --nav-border:   rgba(255, 255, 255, 0.08);
+    --nav-text:     #a3a3a3;
+    --nav-text-hover: #f5f5f0;
+    --nav-pill-hover-bg:  rgba(255, 255, 255, 0.05);
+    --nav-pill-active-bg: rgba(255, 255, 255, 0.1);
+    --nav-pill-active-text: #f5f5f0;
+    --nav-brand-color: #f5f5f0;
+
+    --drop-bg:     #212121;
+    --drop-border: rgba(255, 255, 255, 0.08);
+    --drop-shadow: rgba(0, 0, 0, 0.3);
+    --drop-hover:  rgba(255, 255, 255, 0.05);
+
+    --btn-profile-bg:   rgba(163, 177, 138, 0.15);
+    --btn-profile-text: #a3b18a;
+    --btn-logout-bg:    rgba(221, 161, 94, 0.15);
+    --btn-logout-text:  #dda15e;
+    --btn-theme-bg:     #2c2c2c;
+    --btn-theme-color:  #f5f5f0;
+    --btn-theme-border: #3a3a3a;
+
+    /* ── Page header gradient (Subtle warm glow) ── */
+    --header-gradient: linear-gradient(135deg, rgba(212,163,115,0.06), rgba(233,237,201,0.04));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Light mode - Warm Sand
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+    --bg-primary:    #fbfbf9; /* warm off-white */
+    --bg-surface:    #ffffff;
+    --bg-card:       #ffffff;
+    --bg-input:      #f4f4f2;
+    --bg-glass:      rgba(255, 255, 255, 0.9);
+
+    --accent-purple: #876142; /* deepened warm taupe */
+    --accent-blue:   #799148; /* deepened sage green */
+    --accent-teal:   #545946;
+    --accent-pink:   #8a5231;
+    --accent-amber:  #70431b;
+
+    --text-primary:  #202020; /* deeper charcoal */
+    --text-secondary:#4a4a4a;
+    --text-muted:    #6b6b6b; /* deeper grey for wcag */
+
+    /* Semantic UI States */
+    --input-placeholder: #8c8c8c;
+    --input-disabled-bg: #e6e6e6;
+    --input-disabled-text: #8c8c8c;
+
+    --chart-grid: rgba(0, 0, 0, 0.08);
+
+    --border:        rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.04);
+    --glow:          rgba(0, 0, 0, 0.05);
+    --glow-teal:     rgba(107, 112, 92, 0.08);
+
+    --nav-bg:       rgba(251, 251, 249, 0.96);
+    --nav-border:   rgba(0, 0, 0, 0.06);
+    --nav-text:     #595959;
+    --nav-text-hover: #2c2c2c;
+    --nav-pill-hover-bg:  rgba(0, 0, 0, 0.04);
+    --nav-pill-active-bg: rgba(0, 0, 0, 0.06);
+    --nav-pill-active-text: #2c2c2c;
+    --nav-brand-color: #2c2c2c;
+
+    --drop-bg:     #ffffff;
+    --drop-border: rgba(0, 0, 0, 0.08);
+    --drop-shadow: rgba(0, 0, 0, 0.08);
+    --drop-hover:  rgba(0, 0, 0, 0.03);
+
+    --btn-profile-bg:   rgba(107, 112, 92, 0.1);
+    --btn-profile-text: #6b705c;
+    --btn-logout-bg:    rgba(156, 102, 68, 0.1);
+    --btn-logout-text:  #9c6644;
+    --btn-theme-bg:     #1e1e1e;
+    --btn-theme-color:  #f5f5f0;
+    --btn-theme-border: #333333;
+
+    --header-gradient: linear-gradient(135deg, rgba(169,132,103,0.06), rgba(173,193,120,0.04));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL RESET
+   ═══════════════════════════════════════════════════════════════════════════ */
+html, body, [class*="css"] {
+    font-family: var(--font-main);
+}
+
+.stApp, .main, html, body {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Aggressively force text colors to adapt to the custom theme */
+h1, h2, h3, h4, h5, h6, p, label, li,
+[data-testid="stMarkdownContainer"],
+[data-testid="stText"],
+[data-testid="stWidgetLabel"],
+[data-testid="stHeader"] {
+    font-family: var(--font-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ── RESTORE ICON FONTS ─────────────────────────────────────────────────── */
+/* Streamlit relies on font ligatures (e.g. 'keyboard_arrow_right') for icons. 
+   Our aggressive font-family resets can break these, displaying raw text. */
+.material-symbols-rounded,
+[data-testid="stIconMaterial"],
+.stIcon,
+.st-icon,
+i.material-icons,
+[class*="icon"] {
+    font-family: "Material Symbols Rounded", "Material Icons" !important;
+    transition: color 0.3s;
+}
+
+/* Ensure spans inside markdown inherit the primary color, but exclude our custom icons */
+[data-testid="stMarkdownContainer"] span:not(.lucid-brand-icon) {
+    color: var(--text-primary) !important;
+}
+
+/* ── Hide default Streamlit chrome ────────────────────────────────────────── */
+#MainMenu            { visibility: hidden !important; }
+footer               { visibility: hidden !important; }
+header               { visibility: hidden !important; }
+
+/* ── Hide sidebar (we use top nav) ───────────────────────────────────────── */
+[data-testid="stSidebar"],
+section[data-testid="stSidebarContent"] {
+    display: none !important;
+}
+
+/* ── Body background ─────────────────────────────────────────────────────── */
+.stApp, .main {
+    background:
+        radial-gradient(ellipse at 20% 40%, rgba(124,92,252,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(91,143,255,0.04) 0%, transparent 50%),
+        var(--bg-primary) !important;
+}
+
+[data-theme="light"] .stApp,
+[data-theme="light"] .main {
+    background: var(--bg-primary) !important;
+}
+
+/* ── Main content area — pad top for fixed nav ───────────────────────────── */
+.main .block-container {
+    padding-top: calc(var(--nav-height) + 1.5rem) !important;
+    padding-bottom: 4rem;
+    max-width: 980px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOP NAV BAR
+   ═══════════════════════════════════════════════════════════════════════════ */
+.lucid-topnav a {
+    text-decoration: none !important;
+    color: var(--nav-text) !important;
+}
+
+.lucid-topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--nav-height);
+    padding: 0 1.5rem;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Brand ────────────────────────────────────────────────────────────────── */
+.lucid-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.lucid-brand-icon {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 8px rgba(124, 92, 252, 0.6));
+    animation: brandFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes brandFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-3px); }
+}
+
+.lucid-brand-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--nav-brand-color);
+    letter-spacing: -0.02em;
+}
+
+/* ── Centre nav ───────────────────────────────────────────────────────────── */
+.lucid-nav-center {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+/* ── Pill buttons ─────────────────────────────────────────────────────────── */
+.lucid-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--nav-text);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+    font-family: var(--font-main);
+}
+
+.lucid-pill:hover {
+    background: var(--nav-pill-hover-bg);
+    color: var(--nav-text-hover);
+}
+
+.lucid-pill.active {
+    background: var(--nav-pill-active-bg);
+    color: var(--nav-pill-active-text);
+    font-weight: 600;
+}
+
+/* ── Dropdown wrapper ─────────────────────────────────────────────────────── */
+.lucid-drop-wrap {
+    position: relative;
+}
+
+.lucid-drop-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--drop-bg);
+    border: 1px solid var(--drop-border);
+    border-radius: 14px;
+    padding: 0.5rem;
+    min-width: 190px;
+    box-shadow: 0 12px 36px var(--drop-shadow);
+    z-index: 10000;
+    animation: dropFadeIn 0.15s ease;
+}
+
+@keyframes dropFadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.lucid-drop-wrap:focus-within .lucid-drop-menu {
+    display: block;
+}
+
+/* Small triangle pointer */
+.lucid-drop-menu::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid var(--drop-border);
+}
+
+.lucid-drop-item {
+    display: flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border-radius: 9px;
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    gap: 0.3rem;
+}
+
+.lucid-drop-item:hover {
+    background: var(--drop-hover);
+    color: var(--nav-text-hover);
+}
+
+/* ── Right action area ────────────────────────────────────────────────────── */
+.lucid-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.lucid-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.38rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.lucid-btn-profile {
+    background: var(--btn-profile-bg);
+    color: var(--btn-profile-text);
+}
+
+.lucid-btn-profile:hover,
+.lucid-btn-profile.active {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.lucid-btn-logout {
+    background: var(--btn-logout-bg);
+    color: var(--btn-logout-text);
+}
+
+.lucid-btn-logout:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.lucid-theme-btn {
+    height: 32px;
+    padding: 0 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--btn-theme-border);
+    background: var(--btn-theme-bg);
+    color: var(--btn-theme-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: var(--transition);
+    white-space: nowrap;
+    font-family: var(--font-main);
+}
+
+.lucid-theme-btn:hover {
+    opacity: 0.82;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAGE HEADER BLOCK
+   ═══════════════════════════════════════════════════════════════════════════ */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+    padding: 1.4rem 1.8rem;
+    background: var(--header-gradient);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+}
+
+.page-header-icon {
+    font-size: 2.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px var(--glow));
+    animation: brandFloat 3.5s ease-in-out infinite;
+}
+
+.page-title {
+    margin: 0 0 0.15rem !important;
+    font-size: 1.85rem !important;
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent-purple));
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.page-subtitle {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEADINGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+h1, h2, h3, h4 {
+    font-family: var(--font-display) !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    padding: 0.55rem 1.6rem !important;
+    transition: var(--transition) !important;
+    box-shadow: 0 4px 18px var(--glow) !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 28px rgba(124, 92, 252, 0.4) !important;
+}
+
+.stButton > button[kind="secondary"] {
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500 !important;
+    transition: var(--transition) !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    border-color: var(--accent-purple) !important;
+    color: var(--accent-purple) !important;
+    background: var(--glow) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORM INPUTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea,
+.stSelectbox > div > div > div,
+.stNumberInput > div > div > input {
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-main) !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus,
+.stNumberInput > div > div > input:focus {
+    border-color: var(--accent-purple) !important;
+    box-shadow: 0 0 0 3px var(--glow) !important;
+}
+
+.stTextArea > div > div > textarea {
+    line-height: 1.65;
+    font-size: 0.92rem !important;
+}
+
+/* ── Placeholders and Disabled States ─────────────────────────────────────── */
+.stTextInput > div > div > input::placeholder,
+.stTextArea > div > div > textarea::placeholder,
+.stNumberInput > div > div > input::placeholder {
+    color: var(--input-placeholder) !important;
+    opacity: 1 !important;
+}
+
+.stTextInput > div > div > input:disabled,
+.stTextArea > div > div > textarea:disabled,
+.stNumberInput > div > div > input:disabled,
+.stSelectbox > div > div > div[aria-disabled="true"] {
+    background-color: var(--input-disabled-bg) !important;
+    color: var(--input-disabled-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    -webkit-text-fill-color: var(--input-disabled-text) !important;
+}
+
+/* ── Streamlit Selectbox Dropdown Menu (Portals) ────────────────────────── */
+/* 
+   Streamlit 1.39+ uses virtualized lists rendered in a portal at the end of the body.
+   Since our `data-theme` is on `<html>`, these inherit our variables, but we must
+   override Streamlit's native Emotion CSS specificity.
+*/
+div[data-baseweb="popover"] > div,
+ul[data-testid="stSelectboxVirtualDropdown"],
+ul[data-testid="stVirtualDropdown"],
+div[data-testid="stVirtualDropdown"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    z-index: 999999 !important;
+}
+
+ul[data-testid="stSelectboxVirtualDropdown"] li,
+ul[data-testid="stVirtualDropdown"] li,
+div[data-testid="stVirtualDropdown"] div[role="option"],
+div[data-baseweb="popover"] li[role="option"],
+div[data-baseweb="popover"] div[role="option"] {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    padding: 10px 16px !important;
+}
+
+ul[data-testid="stSelectboxVirtualDropdown"] li:hover,
+ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
+ul[data-testid="stVirtualDropdown"] li:hover,
+ul[data-testid="stVirtualDropdown"] li[aria-selected="true"],
+div[data-testid="stVirtualDropdown"] div[role="option"]:hover,
+div[data-testid="stVirtualDropdown"] div[role="option"][aria-selected="true"],
+div[data-baseweb="popover"] li[role="option"]:hover,
+div[data-baseweb="popover"] li[role="option"][aria-selected="true"],
+div[data-baseweb="popover"] div[role="option"]:hover,
+div[data-baseweb="popover"] div[role="option"][aria-selected="true"] {
+    background-color: var(--bg-input) !important;
+    color: var(--accent-purple) !important;
+}
+
+/* ── Checkbox ─────────────────────────────────────────────────────────────── */
+.stCheckbox label span { color: var(--text-secondary) !important; }
+
+/* ── Multiselect tags ─────────────────────────────────────────────────────── */
+[data-baseweb="tag"] {
+    background: rgba(124,92,252,0.18) !important;
+    border: 1px solid rgba(124,92,252,0.3) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="light"] [data-baseweb="tag"] {
+    background: rgba(91,33,182,0.10) !important;
+    border: 1px solid rgba(91,33,182,0.2) !important;
+    color: var(--accent-purple) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   METRIC CARDS
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-testid="metric-container"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 1rem 1.2rem !important;
+    transition: var(--transition) !important;
+}
+
+[data-testid="metric-container"]:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 30px var(--glow) !important;
+    border-color: var(--accent-purple) !important;
+}
+
+[data-testid="metric-container"] [data-testid="stMetricValue"] {
+    font-family: var(--font-display) !important;
+    font-size: 1.9rem !important;
+    font-weight: 700 !important;
+    color: var(--accent-purple) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TABS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.4rem !important;
+    background: var(--bg-surface) !important;
+    border-radius: var(--radius) !important;
+    padding: 0.3rem !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    transition: var(--transition) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px var(--glow) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   EXPANDERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.streamlit-expanderHeader {
+    background: var(--bg-card) !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    transition: var(--transition) !important;
+}
+
+.streamlit-expanderHeader:hover {
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ALERTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.stAlert { border-radius: var(--radius) !important; }
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+hr { border-color: var(--border-subtle) !important; margin: 1.5rem 0 !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOG PAGE — Section headers
+   ═══════════════════════════════════════════════════════════════════════════ */
+.log-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, var(--accent-purple), transparent) 1;
+}
+
+.log-section-icon { font-size: 1.3rem; }
+.section-gap { height: 1.5rem; }
+
+.sleep-duration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(0, 212, 170, 0.12);
+    border: 1px solid rgba(0, 212, 170, 0.28);
+    color: var(--accent-teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-sm);
+    margin: 0.3rem 0 0.8rem;
+}
+
+.toggle-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TECHNIQUE CARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+.technique-card {
+    background: linear-gradient(135deg, rgba(124,92,252,0.07), rgba(91,143,255,0.04));
+    border: 1px solid rgba(124,92,252,0.22);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.5rem;
+}
+
+[data-theme="light"] .technique-card {
+    background: linear-gradient(135deg, rgba(91,33,182,0.05), rgba(59,130,246,0.04));
+}
+
+.technique-card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem; }
+.technique-card-icon   { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.technique-card-name   { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem; }
+.technique-card-diff   { font-size: 0.78rem; color: var(--accent-amber); font-weight: 500; }
+.technique-card-desc   { font-size: 0.88rem; line-height: 1.7; color: var(--text-secondary); margin: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DREAM BLOCKS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.dream-block-header { display: flex; align-items: center; gap: 0.8rem; margin: 1.4rem 0 0.8rem; }
+
+.dream-number {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dream-prompt   { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.5rem; font-style: italic; }
+.dream-subsection { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin: 1rem 0 0.5rem; }
+
+.dream-separator {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+    margin: 2rem 0;
+    opacity: 0.35;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COACHING CARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+.coaching-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(124,92,252,0.28);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem 2rem;
+    box-shadow: 0 10px 36px var(--glow);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.coaching-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -15%;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(124,92,252,0.07), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PROFILE PAGE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.2rem;
+    transition: var(--transition);
+}
+
+.profile-card:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 0 8px 28px var(--glow);
+}
+
+.profile-section-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-purple);
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    color: #ffffff !important; /* Force white text over gradient */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 20px var(--glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STREAK BADGE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, #ff6b35, #f7c948);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.28rem 0.8rem;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.28);
+    animation: pulseBadge 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { box-shadow: 0 4px 14px rgba(255,107,53,0.28); }
+    50%       { box-shadow: 0 4px 22px rgba(255,107,53,0.5); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUBMIT TIP
+   ═══════════════════════════════════════════════════════════════════════════ */
+.submit-tip {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 1rem;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CAPTIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.stCaption,
+[data-testid="stCaptionContainer"] p {
+    color: var(--text-muted) !important;
+    font-size: 0.79rem !important;
+    line-height: 1.55 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--accent-purple), var(--accent-blue));
+    border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLOTLY CHARTS OVERRIDES
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Force Plotly SVG text elements to adapt to light/dark themes */
+.js-plotly-plot .g-gtitle text,
+.js-plotly-plot .g-xtitle text,
+.js-plotly-plot .g-ytitle text,
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text,
+.js-plotly-plot .legendtext {
+    fill: var(--text-primary) !important;
+}
+
+/* ── Plotly Overrides ── */
+/* 
+   We removed the aggressive .hovertext text override.
+   Plotly/Streamlit natively handle hover text contrast. 
+*/
+
+/* Force Plotly SVG grid lines to adapt */
+.js-plotly-plot path.xgrid,
+.js-plotly-plot path.ygrid {
+    stroke: var(--border-subtle) !important;
+}

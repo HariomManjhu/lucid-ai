@@ -1,0 +1,65 @@
+2026-07-05 19:30:28.906 Uvicorn server started on 0.0.0.0:8501
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.31.31:8501
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+================================================================================
+DATABASE_URL from settings: postgresql://hariom@localhost:5432/lucid_ai
+SQLAlchemy Engine URL: postgresql://hariom@localhost:5432/lucid_ai
+================================================================================
+2026-07-05 19:30:29,774 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-07-05 19:30:29,774 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-07-05 19:30:29,775 INFO sqlalchemy.engine.Engine select current_schema()
+2026-07-05 19:30:29,775 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-07-05 19:30:29,775 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-07-05 19:30:29,775 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-07-05 19:30:29,777 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:29,777 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:29,777 INFO sqlalchemy.engine.Engine [generated in 0.00014s] {}
+2026-07-05 19:30:29,777 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:30.228 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-07-05 19:30:30,560 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:30,560 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:30,560 INFO sqlalchemy.engine.Engine [cached since 0.7835s ago] {}
+2026-07-05 19:30:30,560 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:30.569 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-07-05 19:30:30,873 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:30,873 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:30,873 INFO sqlalchemy.engine.Engine [cached since 1.097s ago] {}
+2026-07-05 19:30:30,873 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:30.875 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-07-05 19:30:30,945 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:30,945 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:30,945 INFO sqlalchemy.engine.Engine [cached since 1.168s ago] {}
+2026-07-05 19:30:30,945 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:30.946 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-07-05 19:30:57,060 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:57,061 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:57,061 INFO sqlalchemy.engine.Engine [cached since 27.28s ago] {}
+2026-07-05 19:30:57,061 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:57.063 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-07-05 19:30:58,478 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-05 19:30:58,478 INFO sqlalchemy.engine.Engine SELECT 1
+2026-07-05 19:30:58,478 INFO sqlalchemy.engine.Engine [cached since 28.7s ago] {}
+2026-07-05 19:30:58,479 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-05 19:30:58.480 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+  Stopping...

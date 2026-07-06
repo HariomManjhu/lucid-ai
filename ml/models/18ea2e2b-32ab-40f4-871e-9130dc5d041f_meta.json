@@ -1,0 +1,87 @@
+{
+  "user_id": "18ea2e2b-32ab-40f4-871e-9130dc5d041f",
+  "trained_at": "2026-07-04T11:05:44.245366+00:00",
+  "n_samples": 31,
+  "n_lucid": 4,
+  "lucid_rate": 12.9,
+  "cv_auc_mean": NaN,
+  "cv_auc_std": NaN,
+  "feature_names": [
+    "sleep_hours",
+    "sleep_quality",
+    "wbtb_used",
+    "nap_taken",
+    "day_of_week",
+    "days_since_lucid",
+    "stress_level",
+    "exercise_done",
+    "meditation_done",
+    "alcohol_consumed",
+    "screen_time_mins",
+    "meditation_mins",
+    "rolling_7d_lucid_rate",
+    "rolling_7d_avg_sleep",
+    "rolling_7d_avg_quality",
+    "technique_MILD",
+    "technique_WILD",
+    "technique_FILD",
+    "technique_SSILD",
+    "technique_WBTB",
+    "technique_DILD",
+    "technique_DEILD",
+    "technique_NONE"
+  ],
+  "top_features": [
+    {
+      "feature": "day_of_week",
+      "coefficient": -1.012,
+      "direction": "-"
+    },
+    {
+      "feature": "rolling_7d_lucid_rate",
+      "coefficient": -0.965,
+      "direction": "-"
+    },
+    {
+      "feature": "wbtb_used",
+      "coefficient": 0.794,
+      "direction": "+"
+    },
+    {
+      "feature": "sleep_quality",
+      "coefficient": 0.758,
+      "direction": "+"
+    },
+    {
+      "feature": "screen_time_mins",
+      "coefficient": 0.591,
+      "direction": "+"
+    },
+    {
+      "feature": "technique_DEILD",
+      "coefficient": 0.576,
+      "direction": "+"
+    },
+    {
+      "feature": "meditation_done",
+      "coefficient": 0.486,
+      "direction": "+"
+    },
+    {
+      "feature": "technique_MILD",
+      "coefficient": -0.437,
+      "direction": "-"
+    },
+    {
+      "feature": "technique_WBTB",
+      "coefficient": 0.419,
+      "direction": "+"
+    },
+    {
+      "feature": "exercise_done",
+      "coefficient": 0.406,
+      "direction": "+"
+    }
+  ],
+  "model_path": "/Users/hariom/Desktop/WebD project/lucidDreamProject/ml/models/18ea2e2b-32ab-40f4-871e-9130dc5d041f.joblib"
+}
